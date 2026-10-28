@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 10.5vw, 7.5rem);
+  scale: 0.89 1;
+}
+
+@media (max-width: 639px) {
+  .hero-title {
+    scale: 0.82 1;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-title {
+    scale: 0.88 1;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8f6f0;
+    color: #123d43;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: var(--font-serif);
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background: rgba(185, 151, 100, 0.35);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d2b30;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #285b50;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b99764;
+  }
+}

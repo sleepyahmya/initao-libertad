@@ -1,0 +1,100 @@
+import { useState, useEffect } from "react";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { Welcome } from "@/components/Welcome";
+import { Highlights } from "@/components/Highlights";
+import { FeaturedGallery } from "@/components/FeaturedGallery";
+import { LandShowcase } from "@/components/LandShowcase";
+import { Story } from "@/components/Story";
+import { LocationSection } from "@/components/LocationSection";
+import { Contact } from "@/components/Contact";
+import { Closing } from "@/components/Closing";
+import { GalleryViewer } from "@/components/GalleryViewer";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { CursorGlow } from "@/components/CursorGlow";
+import { Footer } from "@/components/Footer";
+
+export type SectionId =
+  | "home"
+  | "explore"
+  | "gallery"
+  | "land"
+  | "about"
+  | "location"
+  | "contact";
+
+export default function App() {
+  const [active, setActive] = useState<SectionId>("home");
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const [viewerIndex, setViewerIndex] = useState(0);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const ids: SectionId[] = [
+      "home",
+      "explore",
+      "gallery",
+      "land",
+      "about",
+      "location",
+      "contact",
+    ];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id as SectionId);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id: SectionId) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  const openViewer = (index: number) => {
+    setViewerIndex(index);
+    setViewerOpen(true);
+  };
+
+  return (
+    <div className="relative min-h-screen bg-[#F8F6F0] text-[#123D43] antialiased selection:bg-[#B99764]/30">
+      <ScrollProgress />
+      <CursorGlow />
+      <Navbar active={active} onNavigate={scrollTo} />
+
+      <main>
+        <Hero onExplore={() => scrollTo("explore")} onLand={() => scrollTo("land")} />
+        <Welcome />
+        <Highlights onNavigate={scrollTo} />
+        <FeaturedGallery onOpen={openViewer} />
+        <LandShowcase />
+        <Story />
+        <LocationSection />
+        <Contact />
+        <Closing onExplore={() => scrollTo("explore")} />
+      </main>
+
+      <Footer onNavigate={scrollTo} />
+
+      <AnimatePresence>
+        {viewerOpen && (
+          <GalleryViewer
+            index={viewerIndex}
+            onClose={() => setViewerOpen(false)}
+            onIndexChange={setViewerIndex}
+          />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
