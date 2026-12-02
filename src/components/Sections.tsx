@@ -9,7 +9,6 @@ import {
 } from "framer-motion";
 import { ArrowRight, MapPin, Mail, Phone, X } from "lucide-react";
 import {
-  CATEGORIES,
   DESTINATION,
   GALLERY,
   HIGHLIGHTS,
@@ -21,7 +20,6 @@ import gal2Image from "../../photos/gal2.jpg";
 import gal3Image from "../../photos/gal3.jpg";
 import aboutImage from "../../photos/about.jpg";
 import tarsierImage from "../../photos/tarsier.jpg";
-import type { SectionId } from "@/App";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -116,7 +114,7 @@ export function Welcome() {
 }
 
 /* ---------------- HIGHLIGHTS ---------------- */
-export function Highlights({ onNavigate }: { onNavigate: (id: SectionId) => void }) {
+export function Highlights() {
   const [selectedHighlight, setSelectedHighlight] =
     useState<(typeof HIGHLIGHTS)[number] | null>(null);
   const dialogCloseRef = useRef<HTMLButtonElement>(null);
@@ -266,17 +264,6 @@ export function Highlights({ onNavigate }: { onNavigate: (id: SectionId) => void
                     <MapPin size={17} className="mt-0.5 shrink-0 text-[#B99764]" />
                     {selectedHighlight.location}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onNavigate(selectedHighlight.target);
-                      setSelectedHighlight(null);
-                    }}
-                    className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#123D43] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#285B50]"
-                  >
-                    View location section
-                    <ArrowRight size={15} />
-                  </button>
                 </div>
               </motion.article>
             </motion.div>
@@ -856,15 +843,12 @@ export function GalleryViewer({
   onClose: () => void;
   onIndexChange: (i: number) => void;
 }) {
-  const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("All");
   const closeRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-  const items =
-    filter === "All" ? GALLERY : GALLERY.filter((g) => g.category === filter);
-  const current = items[Math.min(index, items.length - 1)] ?? GALLERY[0];
+  const current = GALLERY[index] ?? GALLERY[0];
 
-  const next = () => onIndexChange((index + 1) % items.length);
-  const prev = () => onIndexChange((index - 1 + items.length) % items.length);
+  const next = () => onIndexChange((index + 1) % GALLERY.length);
+  const prev = () => onIndexChange((index - 1 + GALLERY.length) % GALLERY.length);
 
   useEffect(() => {
     previousFocusRef.current = document.activeElement as HTMLElement;
@@ -896,27 +880,7 @@ export function GalleryViewer({
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[100] flex flex-col bg-[#0d2b30]/97 backdrop-blur-md"
     >
-      <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={filter === c}
-              onClick={() => {
-                setFilter(c);
-                onIndexChange(0);
-              }}
-              className={`rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764] ${
-                filter === c
-                  ? "bg-[#B99764] text-[#0d2b30]"
-                  : "text-white/60 hover:text-white"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+      <div className="flex justify-end border-b border-white/10 px-6 py-4">
         <button
           ref={closeRef}
           type="button"

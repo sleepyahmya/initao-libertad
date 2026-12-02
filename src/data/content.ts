@@ -28,7 +28,6 @@ export const DESTINATION = {
       location: "Initao and Libertad, Misamis Oriental",
       details:
         "The protected area preserves the limestone forest of the former Initao National Park. Lasang is Cebuano for “forest.”",
-      target: "land",
     },
     {
       id: "caves",
@@ -38,7 +37,6 @@ export const DESTINATION = {
       location: "Initao–Libertad Protected Landscape and Seascape",
       details:
         "The source reports at least 30 caves in the protected area, with four accessible to visitors at the time of writing. Access may change, so check with local park staff before visiting.",
-      target: "land",
     },
     {
       id: "coast",
@@ -48,7 +46,6 @@ export const DESTINATION = {
       location: "Northeastern entrance of Iligan Bay",
       details:
         "The protected seascape includes coral reefs and a rugged coastline where cliffs are interspersed with short sandy beaches.",
-      target: "location",
     },
     {
       id: "lasang-park",
@@ -58,7 +55,6 @@ export const DESTINATION = {
       location: "Initao–Libertad Protected Landscape and Seascape",
       details:
         "The source describes a treetop boardwalk, hanging bridges, a zipline, cave trails, and picnic facilities. Check locally to confirm current operations and visitor services.",
-      target: "location",
     },
     {
       id: "wildlife",
@@ -68,7 +64,6 @@ export const DESTINATION = {
       location: "Forest and marine habitats of Initao–Libertad",
       details:
         "The source lists native forest birds and animals, including the Philippine tarsier, along with a variety of reef and coastal fish. Wildlife sightings are not guaranteed.",
-      target: "about",
     },
   ] as const,
   contact: {
@@ -96,23 +91,7 @@ export const SCENE = {
 
 export const HIGHLIGHTS = DESTINATION.highlights;
 
-export const CATEGORIES = [
-  "All",
-  "Beaches",
-  "Landscapes",
-  "Land",
-  "Aerial",
-  "Community",
-] as const;
-
-export const GALLERY: {
-  id: string;
-  src: string;
-  title: string;
-  category: (typeof CATEGORIES)[number];
-  location: string;
-  caption: string;
-}[] = [
+export const GALLERY = [
   {
     id: "g1",
     src: gal1Image,
@@ -177,7 +156,7 @@ export const GALLERY: {
     location: "Initao-Libertad",
     caption: "Local destination photography.",
   },
-];
+] as const;
 
 export const TIMELINE = [
   {

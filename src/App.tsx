@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { AnimatePresence, useReducedMotion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
@@ -66,6 +66,8 @@ export default function App() {
     setViewerOpen(true);
   };
 
+  const closeViewer = useCallback(() => setViewerOpen(false), []);
+
   return (
     <div className="relative min-h-screen bg-[#F8F6F0] text-[#123D43] antialiased selection:bg-[#B99764]/30">
       <a
@@ -81,7 +83,7 @@ export default function App() {
       <main id="main-content">
         <Hero onExplore={() => scrollTo("explore")} onLand={() => scrollTo("land")} />
         <Welcome />
-        <Highlights onNavigate={scrollTo} />
+        <Highlights />
         <FeaturedGallery onOpen={openViewer} />
         <LandShowcase />
         <Story />
@@ -96,7 +98,7 @@ export default function App() {
         {viewerOpen && (
           <GalleryViewer
             index={viewerIndex}
-            onClose={() => setViewerOpen(false)}
+            onClose={closeViewer}
             onIndexChange={setViewerIndex}
           />
         )}
