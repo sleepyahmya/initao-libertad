@@ -213,76 +213,77 @@ export function Highlights({ onNavigate }: { onNavigate: (id: SectionId) => void
         </div>
       </div>
 
-      <AnimatePresence>
-        {selectedHighlight &&
-          createPortal(
-          <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0d2b30]/85 p-4 backdrop-blur-sm sm:p-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setSelectedHighlight(null);
-            }}
-          >
-            <motion.article
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="highlight-dialog-title"
-              className="relative my-auto grid w-full max-w-4xl overflow-hidden rounded-2xl bg-[#F8F6F0] shadow-2xl md:grid-cols-2"
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: 0.25 }}
+      {createPortal(
+        <AnimatePresence>
+          {selectedHighlight && (
+            <motion.div
+              className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0d2b30]/85 p-4 backdrop-blur-sm sm:p-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) closeHighlight();
+              }}
             >
-              <div className="relative min-h-56 md:min-h-[440px]">
-                <img
-                  src={selectedHighlight.image}
-                  alt={selectedHighlight.label}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-              <div className="relative flex flex-col justify-center p-7 sm:p-10">
-                <button
-                  ref={dialogCloseRef}
-                  type="button"
-                  onClick={closeHighlight}
-                  aria-label="Close details"
-                  className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#123D43]/15 text-[#123D43] transition-colors hover:bg-[#123D43]/5"
-                >
-                  <X size={18} />
-                </button>
-                <SectionLabel>Explore Initao–Libertad</SectionLabel>
-                <h3
-                  id="highlight-dialog-title"
-                  className="font-serif text-3xl leading-tight text-[#123D43] sm:text-4xl"
-                >
-                  {selectedHighlight.label}
-                </h3>
-                <p className="mt-5 text-base leading-relaxed text-[#285B50]">
-                  {selectedHighlight.details}
-                </p>
-                <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed text-[#285B50]/80">
-                  <MapPin size={17} className="mt-0.5 shrink-0 text-[#B99764]" />
-                  {selectedHighlight.location}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onNavigate(selectedHighlight.target);
-                    setSelectedHighlight(null);
-                  }}
-                  className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#123D43] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#285B50]"
-                >
-                  View location section
-                  <ArrowRight size={15} />
-                </button>
-              </div>
-            </motion.article>
-          </motion.div>,
-          document.body
-        )}
-      </AnimatePresence>
+              <motion.article
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="highlight-dialog-title"
+                className="relative my-auto grid w-full max-w-4xl overflow-hidden rounded-2xl bg-[#F8F6F0] shadow-2xl md:grid-cols-2"
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                transition={{ duration: 0.25 }}
+              >
+                <div className="relative min-h-56 md:min-h-[440px]">
+                  <img
+                    src={selectedHighlight.image}
+                    alt={selectedHighlight.label}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+                <div className="relative flex flex-col justify-center p-7 sm:p-10">
+                  <button
+                    ref={dialogCloseRef}
+                    type="button"
+                    onClick={closeHighlight}
+                    aria-label="Close details"
+                    className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#123D43]/15 text-[#123D43] transition-colors hover:bg-[#123D43]/5"
+                  >
+                    <X size={18} />
+                  </button>
+                  <SectionLabel>Explore Initao–Libertad</SectionLabel>
+                  <h3
+                    id="highlight-dialog-title"
+                    className="font-serif text-3xl leading-tight text-[#123D43] sm:text-4xl"
+                  >
+                    {selectedHighlight.label}
+                  </h3>
+                  <p className="mt-5 text-base leading-relaxed text-[#285B50]">
+                    {selectedHighlight.details}
+                  </p>
+                  <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed text-[#285B50]/80">
+                    <MapPin size={17} className="mt-0.5 shrink-0 text-[#B99764]" />
+                    {selectedHighlight.location}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigate(selectedHighlight.target);
+                      setSelectedHighlight(null);
+                    }}
+                    className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#123D43] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#285B50]"
+                  >
+                    View location section
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              </motion.article>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   );
 }
