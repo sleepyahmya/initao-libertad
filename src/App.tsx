@@ -68,11 +68,17 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#F8F6F0] text-[#123D43] antialiased selection:bg-[#B99764]/30">
+      <a
+        href="#main-content"
+        className="fixed left-4 top-4 z-[200] -translate-y-24 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#123D43] shadow-xl focus:translate-y-0"
+      >
+        Skip to main content
+      </a>
       <ScrollProgress />
       <CursorGlow />
       <Navbar active={active} onNavigate={scrollTo} />
 
-      <main>
+      <main id="main-content">
         <Hero onExplore={() => scrollTo("explore")} onLand={() => scrollTo("land")} />
         <Welcome />
         <Highlights onNavigate={scrollTo} />

@@ -15,7 +15,12 @@ import {
   HIGHLIGHTS,
   TIMELINE,
 } from "@/data/content";
-import welcomeImage from "../../photos/extra.webp";
+import welcomeImage from "../../photos/extra.jpg";
+import gal1Image from "../../photos/gal1.jpg";
+import gal2Image from "../../photos/gal2.jpg";
+import gal3Image from "../../photos/gal3.jpg";
+import aboutImage from "../../photos/about.jpg";
+import tarsierImage from "../../photos/tarsier.jpg";
 import type { SectionId } from "@/App";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -114,19 +119,26 @@ export function Welcome() {
 export function Highlights({ onNavigate }: { onNavigate: (id: SectionId) => void }) {
   const [selectedHighlight, setSelectedHighlight] =
     useState<(typeof HIGHLIGHTS)[number] | null>(null);
+  const dialogCloseRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const closeHighlight = () => setSelectedHighlight(null);
 
   useEffect(() => {
     if (!selectedHighlight) return;
 
+    previousFocusRef.current = document.activeElement as HTMLElement;
+    dialogCloseRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedHighlight(null);
+      if (event.key === "Escape") closeHighlight();
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
+      previousFocusRef.current?.focus();
     };
   }, [selectedHighlight]);
 
@@ -232,8 +244,9 @@ export function Highlights({ onNavigate }: { onNavigate: (id: SectionId) => void
               </div>
               <div className="relative flex flex-col justify-center p-7 sm:p-10">
                 <button
+                  ref={dialogCloseRef}
                   type="button"
-                  onClick={() => setSelectedHighlight(null)}
+                  onClick={closeHighlight}
                   aria-label="Close details"
                   className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#123D43]/15 text-[#123D43] transition-colors hover:bg-[#123D43]/5"
                 >
@@ -330,26 +343,19 @@ export function FeaturedGallery({ onOpen }: { onOpen: (index: number) => void })
 
         <Reveal delay={0.1} className="mt-14">
           <div className="relative overflow-hidden rounded-2xl shadow-2xl shadow-[#123D43]/20">
-            <video
+            <img
+              src={gal1Image}
+              alt="Coastal landscape at Initao-Libertad"
+              loading="lazy"
               className="h-[300px] w-full object-cover lg:h-[460px]"
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=80"
-            >
-              <source
-                src="https://cdn.coverr.co/videos/coverr-waves-on-the-beach-1573/1080p.mp4"
-                type="video/mp4"
-              />
-            </video>
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0d2b30]/80 to-transparent" />
             <div className="absolute bottom-0 left-0 p-6 lg:p-10">
               <p className="text-[11px] uppercase tracking-[0.3em] text-[#B99764]">
-                Featured Film
+                Featured View
               </p>
               <h3 className="mt-2 font-serif text-3xl text-white lg:text-4xl">
-                The coastline, in motion.
+                A view of the coastline.
               </h3>
             </div>
           </div>
@@ -394,7 +400,7 @@ export function LandShowcase() {
               className="overflow-hidden rounded-2xl shadow-2xl shadow-[#0d2b30]/40"
             >
               <img
-                src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1400&q=80"
+                src={gal2Image}
                 alt="Aerial view of forested land"
                 loading="lazy"
                 className="h-[420px] w-full object-cover transition-transform duration-[1.4s] hover:scale-105"
@@ -428,7 +434,7 @@ export function LandShowcase() {
         <div ref={ref} className="mt-6 overflow-hidden rounded-2xl">
           <motion.img
             style={{ x }}
-            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=80"
+            src={gal3Image}
             alt="Wide landscape view"
             loading="lazy"
             className="h-[320px] w-full object-cover lg:h-[420px]"
@@ -458,7 +464,7 @@ export function Story() {
             </p>
             <div className="mt-8 overflow-hidden rounded-2xl shadow-xl shadow-[#123D43]/10">
               <img
-                src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1200&q=80"
+                src={tarsierImage}
                 alt="Community path"
                 loading="lazy"
                 className="h-[280px] w-full object-cover transition-transform duration-[1.2s] hover:scale-105"
@@ -543,6 +549,42 @@ export function LocationSection() {
             </Reveal>
           </div>
         </div>
+
+        <Reveal delay={0.2} className="mt-10">
+          <div className="rounded-2xl border border-[#123D43]/10 bg-white p-6 shadow-sm lg:p-8">
+            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div>
+                <SectionLabel>Plan Ahead</SectionLabel>
+                <h3 className="font-serif text-2xl text-[#123D43]">
+                  Check current visitor arrangements before you travel.
+                </h3>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#285B50]">
+                  Opening hours, entrance fees, facility availability, and trail
+                  access can change. Contact the protected-area team to confirm
+                  current conditions. For your visit, bring drinking water, wear
+                  footwear suitable for uneven ground, follow staff guidance,
+                  and take your rubbish with you.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={`tel:${DESTINATION.contact.phoneHref}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#123D43] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#285B50] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
+                >
+                  <Phone size={15} />
+                  Call to confirm
+                </a>
+                <a
+                  href={`mailto:${DESTINATION.contact.email}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#123D43]/20 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#123D43] transition-colors hover:bg-[#123D43]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
+                >
+                  <Mail size={15} />
+                  Email
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -550,8 +592,14 @@ export function LocationSection() {
 
 /* ---------------- CONTACT ---------------- */
 export function Contact() {
-  const [sent, setSent] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<
+    "idle" | "sending" | "pending" | "success" | "error"
+  >("idle");
+  const [submissionMessage, setSubmissionMessage] = useState("");
   const reduce = useReducedMotion();
+  const testRecipient = import.meta.env.DEV
+    ? import.meta.env.VITE_FORMSUBMIT_RECIPIENT
+    : undefined;
 
   return (
     <section id="contact" className="relative overflow-hidden bg-[#123D43] py-24 lg:py-32">
@@ -563,13 +611,12 @@ export function Contact() {
             Ask us about the place.
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-[#E8DCC7]/80">
-            Reach out for more information about the destination. Replace these
-            placeholder details with the real contact information.
+            Reach out for more information about the destination.
           </p>
 
           <div className="mt-8 space-y-4">
             <a
-              href={`tel:${DESTINATION.contact.phone}`}
+              href={`tel:${DESTINATION.contact.phoneHref}`}
               className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-4 transition-colors hover:bg-white/10"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#B99764]/20 text-[#B99764] transition-transform group-hover:scale-110">
@@ -584,7 +631,9 @@ export function Contact() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#B99764]/20 text-[#B99764] transition-transform group-hover:scale-110">
                 <Mail size={16} />
               </span>
-              <span className="text-sm text-white/85">{DESTINATION.contact.email}</span>
+              <span className="min-w-0 break-all text-sm text-white/85">
+                {DESTINATION.contact.email}
+              </span>
             </a>
             <div className="flex gap-3 pt-2">
               <a
@@ -596,15 +645,6 @@ export function Contact() {
               >
                 f
               </a>
-              <a
-                href={DESTINATION.contact.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[13px] font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:bg-[#B99764] hover:text-[#0d2b30]"
-              >
-                ig
-              </a>
             </div>
           </div>
         </Reveal>
@@ -613,55 +653,139 @@ export function Contact() {
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm lg:p-10">
             <h3 className="font-serif text-2xl text-white">Send an inquiry</h3>
             <p className="mt-2 text-xs text-[#E8DCC7]/70">
-              This form is a demo — connect it to a real form service or endpoint
-              before publishing.
+              {testRecipient
+                ? "Local test mode: messages go to a test inbox through FormSubmit. Do not include sensitive information."
+                : "Online form submissions are not enabled yet. Please use the email link to contact us."}
             </p>
 
             <form
               className="mt-6 space-y-4"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setSent(true);
+                if (submissionStatus === "sending") return;
+                if (!testRecipient) {
+                  setSubmissionStatus("error");
+                  setSubmissionMessage("The inquiry form is not configured for this build.");
+                  return;
+                }
+
+                const form = e.currentTarget;
+                const data = new FormData(form);
+                const name = String(data.get("name") ?? "").trim();
+                const email = String(data.get("email") ?? "").trim();
+                const message = String(data.get("message") ?? "").trim();
+
+                setSubmissionStatus("sending");
+                setSubmissionMessage("");
+                try {
+                  const response = await fetch(
+                    `https://formsubmit.co/ajax/${encodeURIComponent(testRecipient)}`,
+                    {
+                      method: "POST",
+                      headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
+                      },
+                      body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: "Initao-Libertad website form test",
+                      }),
+                    }
+                  );
+                  const result: unknown = await response.json();
+
+                  if (!response.ok) {
+                    throw new Error(`The form service returned an error (${response.status}).`);
+                  }
+                  if (
+                    typeof result !== "object" ||
+                    result === null ||
+                    !("success" in result) ||
+                    (result.success !== true && result.success !== "true")
+                  ) {
+                    const serviceMessage =
+                      typeof result === "object" &&
+                      result !== null &&
+                      "message" in result &&
+                      typeof result.message === "string"
+                        ? result.message
+                        : "The form service did not accept the message.";
+                    if (serviceMessage.toLowerCase().includes("needs activation")) {
+                      setSubmissionStatus("pending");
+                      setSubmissionMessage(
+                        "FormSubmit sent an activation link to the test inbox. Confirm it there, then submit this form again to test delivery."
+                      );
+                      return;
+                    }
+                    throw new Error(serviceMessage);
+                  }
+
+                  form.reset();
+                  setSubmissionStatus("success");
+                  setSubmissionMessage(
+                    "The request was accepted. If this is the first submission, check the test inbox for FormSubmit's activation email and confirm it before expecting message delivery."
+                  );
+                } catch (error) {
+                  console.error("Inquiry form submission failed:", error);
+                  setSubmissionStatus("error");
+                  setSubmissionMessage(
+                    error instanceof Error
+                      ? `Could not send the inquiry: ${error.message}`
+                      : "Could not send the inquiry. Please try again or email us directly."
+                  );
+                }
               }}
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <input
+                  name="name"
                   required
+                  autoComplete="name"
                   placeholder="Your name"
+                  aria-label="Your name"
                   className="w-full rounded-lg border border-white/15 bg-[#0d2b30]/40 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-[#B99764] focus:outline-none"
                 />
                 <input
+                  name="email"
                   required
                   type="email"
+                  autoComplete="email"
                   placeholder="Email address"
+                  aria-label="Email address"
                   className="w-full rounded-lg border border-white/15 bg-[#0d2b30]/40 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-[#B99764] focus:outline-none"
                 />
               </div>
               <textarea
+                name="message"
                 required
                 rows={5}
                 placeholder="What would you like to know?"
+                aria-label="Inquiry message"
                 className="w-full resize-none rounded-lg border border-white/15 bg-[#0d2b30]/40 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-[#B99764] focus:outline-none"
               />
               <button
                 type="submit"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#B99764] px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0d2b30] transition-transform duration-300 hover:-translate-y-0.5"
+                disabled={!testRecipient || submissionStatus === "sending"}
+                className="group inline-flex items-center gap-2 rounded-full bg-[#B99764] px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0d2b30] transition-transform duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Send inquiry
+                {submissionStatus === "sending" ? "Sending..." : "Send inquiry"}
                 <ArrowRight
                   size={15}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
               </button>
 
-              {sent && (
+              {submissionMessage && (
                 <motion.p
                   initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="text-xs text-[#E8DCC7]/80"
+                  role={submissionStatus === "error" ? "alert" : "status"}
+                  aria-live={submissionStatus === "error" ? "assertive" : "polite"}
                 >
-                  Demo only — no message was actually sent. Connect a real
-                  endpoint to enable submissions.
+                  {submissionMessage}
                 </motion.p>
               )}
             </form>
@@ -687,7 +811,7 @@ export function Closing({ onExplore }: { onExplore: () => void }) {
     <section ref={ref} className="relative overflow-hidden">
       <motion.img
         style={{ y, scale }}
-        src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2000&q=80"
+        src={aboutImage}
         alt="Landscape at dusk"
         loading="lazy"
         className="h-[560px] w-full object-cover lg:h-[680px]"
@@ -732,6 +856,8 @@ export function GalleryViewer({
   onIndexChange: (i: number) => void;
 }) {
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("All");
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const items =
     filter === "All" ? GALLERY : GALLERY.filter((g) => g.category === filter);
   const current = items[Math.min(index, items.length - 1)] ?? GALLERY[0];
@@ -739,8 +865,31 @@ export function GalleryViewer({
   const next = () => onIndexChange((index + 1) % items.length);
   const prev = () => onIndexChange((index - 1 + items.length) % items.length);
 
+  useEffect(() => {
+    previousFocusRef.current = document.activeElement as HTMLElement;
+    closeRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowRight") next();
+      if (event.key === "ArrowLeft") prev();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocusRef.current?.focus();
+    };
+  }, [onClose, onIndexChange]);
+
   return (
     <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo gallery"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -751,11 +900,13 @@ export function GalleryViewer({
           {CATEGORIES.map((c) => (
             <button
               key={c}
+              type="button"
+              aria-pressed={filter === c}
               onClick={() => {
                 setFilter(c);
                 onIndexChange(0);
               }}
-              className={`rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+              className={`rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764] ${
                 filter === c
                   ? "bg-[#B99764] text-[#0d2b30]"
                   : "text-white/60 hover:text-white"
@@ -766,8 +917,10 @@ export function GalleryViewer({
           ))}
         </div>
         <button
+          ref={closeRef}
+          type="button"
           onClick={onClose}
-          className="rounded-full border border-white/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:bg-white/10"
+          className="rounded-full border border-white/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
         >
           Close
         </button>
@@ -777,7 +930,7 @@ export function GalleryViewer({
         <button
           onClick={prev}
           aria-label="Previous image"
-          className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 lg:left-8"
+          className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764] lg:left-8"
         >
           ‹
         </button>
@@ -795,7 +948,7 @@ export function GalleryViewer({
         <button
           onClick={next}
           aria-label="Next image"
-          className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 lg:right-8"
+          className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764] lg:right-8"
         >
           ›
         </button>

@@ -49,15 +49,6 @@ export function Footer({ onNavigate }: { onNavigate: (id: SectionId) => void }) 
               >
                 f
               </a>
-              <a
-                href={DESTINATION.contact.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[12px] font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:bg-[#B99764] hover:text-[#0d2b30]"
-              >
-                ig
-              </a>
             </div>
           </div>
 
@@ -89,7 +80,7 @@ export function Footer({ onNavigate }: { onNavigate: (id: SectionId) => void }) 
             <ul className="mt-5 space-y-4 text-sm">
               <li>
                 <a
-                  href={`tel:${DESTINATION.contact.phone}`}
+                  href={`tel:${DESTINATION.contact.phoneHref}`}
                   className="group flex items-center gap-3 text-[#E8DCC7]/75 transition-colors hover:text-[#F8F6F0]"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-[#B99764] transition-colors group-hover:bg-[#B99764]/20">
@@ -106,7 +97,7 @@ export function Footer({ onNavigate }: { onNavigate: (id: SectionId) => void }) 
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-[#B99764] transition-colors group-hover:bg-[#B99764]/20">
                     <Mail size={14} />
                   </span>
-                  {DESTINATION.contact.email}
+                  <span className="min-w-0 break-all">{DESTINATION.contact.email}</span>
                 </a>
               </li>
               <li className="flex items-center gap-3 text-[#E8DCC7]/75">

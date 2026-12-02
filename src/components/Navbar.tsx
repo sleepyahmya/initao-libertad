@@ -45,8 +45,8 @@ export function Navbar({
           : "bg-transparent"
       }`}
     >
-      <nav className="flex items-center justify-between px-6 py-4 lg:px-10">
-        <button onClick={() => go("home")} className="group flex items-center gap-3 text-left">
+      <nav aria-label="Main navigation" className="flex items-center justify-between px-6 py-4 lg:px-10">
+        <button onClick={() => go("home")} className="group flex items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B99764]">
           <img
             src={logo}
             alt=""
@@ -63,7 +63,7 @@ export function Navbar({
             <li key={l.id}>
               <button
                 onClick={() => go(l.id)}
-                className="group relative px-3 py-2 font-display text-[13px] font-medium uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white"
+                className="group relative px-3 py-2 font-display text-[13px] font-medium uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
               >
                 {l.label}
                 <span
@@ -80,7 +80,8 @@ export function Navbar({
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 lg:hidden"
+          aria-controls="mobile-navigation"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764] lg:hidden"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -89,6 +90,7 @@ export function Navbar({
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-navigation"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
