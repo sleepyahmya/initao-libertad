@@ -32,9 +32,9 @@ export function Navbar({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const go = (id: SectionId) => {
+  const navigateFromMobileMenu = (id: SectionId) => {
     setOpen(false);
-    onNavigate(id);
+    window.setTimeout(() => onNavigate(id), 350);
   };
 
   return (
@@ -46,7 +46,11 @@ export function Navbar({
       }`}
     >
       <nav aria-label="Main navigation" className="flex items-center justify-between px-6 py-4 lg:px-10">
-        <button onClick={() => go("home")} className="group flex items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B99764]">
+        <a
+          href="#home"
+          onClick={() => setOpen(false)}
+          className="group flex items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B99764]"
+        >
           <img
             src={logo}
             alt=""
@@ -56,13 +60,15 @@ export function Navbar({
           <span className="font-display text-xl tracking-[0.12em] text-white">
             {DESTINATION.name}
           </span>
-        </button>
+        </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (
             <li key={l.id}>
-              <button
-                onClick={() => go(l.id)}
+              <a
+                href={`#${l.id}`}
+                onClick={() => setOpen(false)}
+                aria-current={active === l.id ? "location" : undefined}
                 className="group relative px-3 py-2 font-display text-[13px] font-medium uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
               >
                 {l.label}
@@ -71,7 +77,7 @@ export function Navbar({
                     active === l.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
-              </button>
+              </a>
             </li>
           ))}
         </ul>
@@ -105,12 +111,14 @@ export function Navbar({
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * i }}
                 >
-                  <button
-                    onClick={() => go(l.id)}
-                    className="w-full border-b border-white/5 py-3 text-left font-display text-lg uppercase tracking-[0.16em] text-white/85 transition-colors hover:text-[#B99764]"
+                  <a
+                    href={`#${l.id}`}
+                    onClick={() => navigateFromMobileMenu(l.id)}
+                    aria-current={active === l.id ? "location" : undefined}
+                    className="block w-full border-b border-white/5 py-3 text-left font-display text-lg uppercase tracking-[0.16em] text-white/85 transition-colors hover:text-[#B99764] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
                   >
                     {l.label}
-                  </button>
+                  </a>
                 </motion.li>
               ))}
             </ul>
