@@ -16,7 +16,6 @@ import {
 } from "@/data/content";
 import { useDialogFocus } from "@/utils/dialog";
 import welcomeImage from "../../photos/extra.jpg";
-import gal1Image from "../../photos/gal1.jpg";
 import gal2Image from "../../photos/gal2.jpg";
 import gal3Image from "../../photos/gal3.jpg";
 import aboutImage from "../../photos/about.jpg";
@@ -65,9 +64,15 @@ export function Welcome() {
   });
   const y = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 80, reduce ? 0 : -80]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1, 1.1]);
+  const secondaryPhotoPath = "/photos/welcome-secondary.jpg";
+  const secondaryPhotoCaption =
+    "Our team at the Initao-Libertad Protected Landscape and Seascape";
 
   return (
-    <section className="relative overflow-hidden bg-[#F8F6F0] py-24 lg:py-32">
+    <section
+      id="welcome"
+      className="relative overflow-hidden bg-[#F8F6F0] py-24 lg:py-32"
+    >
       <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#285B50]/5 blur-3xl" />
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-10">
         <Reveal className="lg:col-span-5">
@@ -76,13 +81,42 @@ export function Welcome() {
             A place that asks you to slow down.
           </h2>
           <p className="mt-6 text-base leading-relaxed text-[#285B50]">
-            {DESTINATION.intro}
+            Walk beneath limestone forest, discover caves, and end your day
+            beside the waters of Iligan Bay.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-[#285B50]/80">
+          <p className="mt-4 text-base leading-relaxed text-[#123D43]/90">
             The protected area spans the municipalities of Initao and Libertad,
             bringing together limestone forest, caves, and adjacent marine
             waters along Iligan Bay.
           </p>
+
+          <div className="mt-8 grid grid-cols-3 divide-x divide-[#B99764]/60 border-y border-[#B99764]/60">
+            <div className="flex min-h-24 flex-col items-center justify-center px-1 py-4 text-center sm:px-3">
+              <p className="font-serif text-3xl leading-none text-[#123D43] sm:text-4xl">
+                1,300.78
+              </p>
+              <p className="mt-2 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.16em] text-[#285B50]/75 sm:text-[10px]">
+                Hectares
+              </p>
+            </div>
+            <div className="flex min-h-24 flex-col items-center justify-center px-1 py-4 text-center sm:px-3">
+              <p className="font-serif text-3xl leading-none text-[#123D43] sm:text-4xl">
+                2
+              </p>
+              <p className="mt-2 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.16em] text-[#285B50]/75 sm:text-[10px]">
+                Municipalities
+              </p>
+            </div>
+            <div className="flex min-h-24 flex-col items-center justify-center px-1 py-4 text-center sm:px-3">
+              <p className="font-serif text-3xl leading-none text-[#123D43] sm:text-4xl">
+                3
+              </p>
+              <p className="mt-2 whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.12em] text-[#285B50]/75 sm:text-[10px] sm:tracking-[0.16em]">
+                Forest · Caves · Sea
+              </p>
+            </div>
+          </div>
+
           <a
             href="#about"
             className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#123D43]"
@@ -95,19 +129,40 @@ export function Welcome() {
           </a>
         </Reveal>
 
-        <div ref={ref} className="lg:col-span-7">
+        <div ref={ref} className="relative lg:col-span-7">
           <motion.div
             style={{ y }}
+            whileHover={reduce ? undefined : { scale: 1.03 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
             className="overflow-hidden rounded-2xl shadow-2xl shadow-[#123D43]/20"
           >
             <motion.img
               style={{ scale }}
-                src={welcomeImage}
-                alt="Green trees surrounding a calm river"
+              src={welcomeImage}
+              alt="Green trees surrounding a calm river"
               loading="lazy"
               className="h-[420px] w-full object-cover lg:h-[560px]"
             />
           </motion.div>
+
+          <Reveal
+            delay={0.16}
+            className="absolute -bottom-6 -left-3 w-[42%] sm:-bottom-8 sm:-left-8 sm:w-[38%]"
+          >
+            <figure>
+              <motion.img
+                src={secondaryPhotoPath}
+                alt="A closer view of the protected landscape"
+                loading="lazy"
+                whileHover={reduce ? undefined : { scale: 1.03 }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
+                className="aspect-[4/3] w-full rounded-xl border-[6px] border-[#F8F6F0] object-cover shadow-xl shadow-[#123D43]/25 sm:border-8"
+              />
+              <figcaption className="mt-2 text-center text-[9px] uppercase tracking-[0.12em] text-[#285B50]/70 sm:text-[10px]">
+                {secondaryPhotoCaption}
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -138,28 +193,10 @@ export function Highlights() {
           <h2 className="max-w-2xl font-serif text-4xl leading-tight text-white sm:text-5xl">
             Forest, caves, coast, and wildlife.
           </h2>
+          <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E8DCC7]/70">
+            Established 2002
+          </p>
         </Reveal>
-
-        <div className="mt-10 grid grid-cols-1 divide-y divide-white/10 border-y border-white/10 py-5 text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-12">
-          <div className="py-4 sm:px-5">
-            <p className="font-serif text-2xl text-white">1,300.78 ha</p>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[#E8DCC7]/65">
-              Protected area
-            </p>
-          </div>
-          <div className="py-4 sm:px-5">
-            <p className="font-serif text-2xl text-white">Established 2002</p>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[#E8DCC7]/65">
-              Protected landscape & seascape
-            </p>
-          </div>
-          <div className="py-4 sm:px-5">
-            <p className="font-serif text-2xl text-white">Initao & Libertad</p>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[#E8DCC7]/65">
-              Misamis Oriental
-            </p>
-          </div>
-        </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
           {HIGHLIGHTS.map((h, i) => {
@@ -179,7 +216,7 @@ export function Highlights() {
                     loading="lazy"
                     className="h-[320px] w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d2b30]/95 via-[#0d2b30]/35 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d2b30] via-[#0d2b30]/55 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 lg:p-8">
                     <h3 className="font-serif text-2xl text-white lg:text-3xl">
                       {h.label}
@@ -276,7 +313,7 @@ export function FeaturedGallery({ onOpen }: { onOpen: (index: number) => void })
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <SectionLabel>Nature Gallery</SectionLabel>
-            <h2 className="max-w-xl font-serif text-4xl leading-tight text-[#123D43] sm:text-5xl">
+            <h2 className="max-w-2xl font-serif text-4xl leading-tight text-[#123D43] sm:text-5xl">
               Wildlife, flowers, and the coast.
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#285B50]/80">
@@ -313,12 +350,9 @@ export function FeaturedGallery({ onOpen }: { onOpen: (index: number) => void })
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-[#0d2b30]/0 transition-colors duration-500 group-hover:bg-[#0d2b30]/45" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d2b30]/95 via-[#0d2b30]/35 to-transparent opacity-100 transition-opacity duration-500 lg:opacity-0 lg:group-hover:opacity-100" />
                   <div className="absolute inset-x-0 bottom-0 p-4 opacity-100 transition-all duration-500 lg:translate-y-3 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                     <p className="font-serif text-lg text-white">{m.title}</p>
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#B99764]">
-                      {m.category}
-                    </p>
                   </div>
                 </button>
               </Reveal>
@@ -329,7 +363,7 @@ export function FeaturedGallery({ onOpen }: { onOpen: (index: number) => void })
         <Reveal delay={0.1} className="mt-14">
           <div className="relative overflow-hidden rounded-2xl shadow-2xl shadow-[#123D43]/20">
             <img
-              src={gal1Image}
+              src="/photos/coast-feature-placeholder.jpg"
               alt="Coastal landscape at Initao-Libertad"
               loading="lazy"
               className="h-[300px] w-full object-cover lg:h-[460px]"
@@ -345,6 +379,10 @@ export function FeaturedGallery({ onOpen }: { onOpen: (index: number) => void })
             </div>
           </div>
         </Reveal>
+
+        <p className="mt-6 text-center text-[10px] uppercase tracking-[0.18em] text-[#285B50]/70">
+          Photo credits: Add photographer names here.
+        </p>
       </div>
     </section>
   );

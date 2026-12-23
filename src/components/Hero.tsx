@@ -18,7 +18,7 @@ export function Hero({
 
   const contentY = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -140]);
   const contentFade = useTransform(scrollY, [0, 520], [1, 0]);
-  const veil = useTransform(scrollY, [0, 900], [0.08, 0.24]);
+  const veil = useTransform(scrollY, [0, 900], [0.76, 0.92]);
 
   return (
     <section
@@ -35,20 +35,19 @@ export function Hero({
           aria-hidden
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover max-[768px]:object-[55%_50%]"
         />
       </motion.div>
 
-      {/* Keep the light background visible while improving text contrast. */}
       <motion.div
         style={{ opacity: veil }}
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d2b30]/20 via-transparent to-[#0d2b30]/60"
+        className="hero-overlay pointer-events-none absolute inset-0"
       />
 
       {/* Content */}
       <motion.div
         style={{ y: contentY, opacity: contentFade }}
-        className="relative z-10 mx-auto flex h-full max-w-5xl flex-col items-center justify-center px-5 text-center sm:px-8 lg:px-10"
+        className="relative z-10 mx-auto flex h-full w-full max-w-[720px] flex-col items-center justify-center px-5 text-center sm:px-8 min-[769px]:mx-0 min-[769px]:ml-[6vw] min-[769px]:items-start min-[769px]:px-0 min-[769px]:text-left"
       >
         <motion.p
           initial={{ opacity: 0, y: 24 }}
@@ -63,7 +62,7 @@ export function Hero({
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.3, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="hero-title max-w-full text-balance text-center font-normal text-white"
+          className="hero-title max-w-full text-balance text-center font-normal text-white min-[769px]:text-left"
         >
           {DESTINATION.name}
         </motion.h1>
@@ -90,7 +89,7 @@ export function Hero({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4"
+          className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4 min-[769px]:justify-start"
         >
           <button
             onClick={onExplore}
@@ -101,7 +100,7 @@ export function Hero({
           </button>
           <button
             onClick={onVisit}
-            className="w-full max-w-[17rem] rounded-full border border-white/55 bg-[#285B50]/25 px-9 py-3.5 text-[12px] font-bold uppercase tracking-[0.16em] text-white shadow-lg shadow-[#123D43]/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#123D43] active:translate-y-0 sm:w-auto sm:max-w-none sm:px-10"
+            className="w-full max-w-[17rem] rounded-full border-2 border-white/90 bg-[#285B50]/25 px-9 py-3.5 text-[12px] font-bold uppercase tracking-[0.16em] text-white shadow-[0_10px_30px_rgba(13,43,48,0.28)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#123D43] active:translate-y-0 sm:w-auto sm:max-w-none sm:px-10"
           >
             Plan a Visit
           </button>

@@ -83,7 +83,7 @@ export function Navbar({
                 href={`#${l.id}`}
                 onClick={() => setOpen(false)}
                 aria-current={active === l.id ? "location" : undefined}
-                className="group relative px-3 py-2 font-display text-[13px] font-medium uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
+                className="group relative px-3 py-2 font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
               >
                 {l.label}
                 <span

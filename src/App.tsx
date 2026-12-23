@@ -31,8 +31,9 @@ export default function App() {
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    const ids: SectionId[] = [
+    const ids: (SectionId | "welcome")[] = [
       "home",
+      "welcome",
       "explore",
       "gallery",
       "land",
@@ -40,19 +41,34 @@ export default function App() {
       "location",
       "contact",
     ];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id as SectionId);
+    let frame = 0;
+    const updateActive = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const marker = window.innerHeight * 0.45;
+        let next: SectionId = "home";
+
+        ids.forEach((id) => {
+          const element = document.getElementById(id);
+          if (!element) return;
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= marker && rect.bottom > marker) {
+            next = id === "welcome" ? "explore" : id;
+          }
         });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+
+        setActive(next);
+      });
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, []);
 
   const scrollTo = (id: SectionId) => {

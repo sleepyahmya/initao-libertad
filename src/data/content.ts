@@ -39,7 +39,7 @@ export const DESTINATION = {
       id: "land",
       label: "Lasang Limestone Forest",
       blurb: "Explore the protected forest landscape known locally as Lasang.",
-      image: gal2Image,
+      image: "/photos/lasang-forest-placeholder.jpg",
       location: "Initao and Libertad, Misamis Oriental",
       details:
         "The protected area preserves the limestone forest of the former Initao National Park. Lasang is Cebuano for “forest.”",
@@ -48,7 +48,7 @@ export const DESTINATION = {
       id: "caves",
       label: "Caves & Forest Trails",
       blurb: "Discover a landscape shaped by limestone, forest, and coastal terrain.",
-      image: gal3Image,
+      image: "/photos/caves-trails-placeholder.jpg",
       location: "Initao–Libertad Protected Landscape and Seascape",
       details:
         "The source reports at least 30 caves in the protected area, with four accessible to visitors at the time of writing. Access may change, so check with local park staff before visiting.",
