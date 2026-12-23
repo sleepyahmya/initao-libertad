@@ -1,10 +1,25 @@
 import backgroundImage from "../../photos/background.webp";
+import background640Image from "../../photos/background-640.webp";
+import background1280Image from "../../photos/background-1280.webp";
+import background1920Image from "../../photos/background-1920.webp";
 import gal1Image from "../../photos/gal1.jpg";
 import gal2Image from "../../photos/gal2.jpg";
 import gal3Image from "../../photos/gal3.jpg";
 import aboutImage from "../../photos/about.jpg";
 import extraJpegImage from "../../photos/extra.jpg";
 import tarsierImage from "../../photos/tarsier.jpg";
+import birdPerchImage from "../../photos/bird-perch.webp";
+import birdBranchImage from "../../photos/bird-branch.webp";
+import birdsPairImage from "../../photos/birds-pair.webp";
+import birdCanopyImage from "../../photos/bird-canopy.webp";
+import forestBirdImage from "../../photos/forest-bird.webp";
+import birdWaterImage from "../../photos/bird-water.webp";
+import orangeFlowerImage from "../../photos/orange-flower.webp";
+import purpleFlowerImage from "../../photos/purple-flower.webp";
+import wildFlowerImage from "../../photos/wild-flower.webp";
+import forestOrchidImage from "../../photos/forest-orchid.webp";
+import whiteFlowerImage from "../../photos/white-flower.webp";
+import paleFlowerImage from "../../photos/pale-flower.webp";
 
 export const DESTINATION = {
   name: "Initao-Libertad",
@@ -43,6 +58,7 @@ export const DESTINATION = {
       label: "Cliffs, Reefs & Shore",
       blurb: "A rugged coast of cliffs, short beaches, and coral reefs.",
       image: backgroundImage,
+      srcSet: `${background640Image} 640w, ${background1280Image} 1280w, ${background1920Image} 1920w`,
       location: "Northeastern entrance of Iligan Bay",
       details:
         "The protected seascape includes coral reefs and a rugged coastline where cliffs are interspersed with short sandy beaches.",
@@ -70,6 +86,7 @@ export const DESTINATION = {
     phone: "0905 218 3049",
     phoneHref: "+639052183049",
     email: "iprotectedlandscapeandseascape@gmail.com",
+    visitEmail: "prja.lapiz.coc@phinmaed.com",
     address: "Tubigan, Initao, Misamis Oriental, Philippines 9022",
     facebook: "https://www.facebook.com/profile.php?id=61567941038989",
     instagram: null,
@@ -93,12 +110,108 @@ export const HIGHLIGHTS = DESTINATION.highlights;
 
 export const GALLERY = [
   {
+    id: "n1",
+    src: birdPerchImage,
+    title: "A Quiet Perch",
+    category: "Wildlife",
+    location: "Initao-Libertad",
+    caption: "A bird photographed among the protected forest branches.",
+  },
+  {
+    id: "n2",
+    src: orangeFlowerImage,
+    title: "Orange Wildflower",
+    category: "Flora",
+    location: "Initao-Libertad",
+    caption: "A bright wildflower found in the protected landscape.",
+  },
+  {
+    id: "n3",
+    src: birdsPairImage,
+    title: "Birds in the Canopy",
+    category: "Wildlife",
+    location: "Initao-Libertad",
+    caption: "Two birds resting together in the forest canopy.",
+  },
+  {
+    id: "n4",
+    src: purpleFlowerImage,
+    title: "Purple Forest Bloom",
+    category: "Flora",
+    location: "Initao-Libertad",
+    caption: "A purple bloom photographed in soft forest light.",
+  },
+  {
+    id: "n5",
+    src: birdCanopyImage,
+    title: "Bird in the Trees",
+    category: "Wildlife",
+    location: "Initao-Libertad",
+    caption: "A forest bird perched among leaves and branches.",
+  },
+  {
+    id: "n6",
+    src: wildFlowerImage,
+    title: "Wildflower in Bloom",
+    category: "Flora",
+    location: "Initao-Libertad",
+    caption: "A delicate wildflower from the protected area.",
+  },
+  {
+    id: "n7",
+    src: forestBirdImage,
+    title: "Forest Bird",
+    category: "Wildlife",
+    location: "Initao-Libertad",
+    caption: "A quiet moment with local forest wildlife.",
+  },
+  {
+    id: "n8",
+    src: whiteFlowerImage,
+    title: "White Forest Flower",
+    category: "Flora",
+    location: "Initao-Libertad",
+    caption: "A pale forest flower photographed in natural light.",
+  },
+  {
+    id: "n9",
+    src: birdBranchImage,
+    title: "Bird on a Branch",
+    category: "Wildlife",
+    location: "Initao-Libertad",
+    caption: "A bird perched quietly in the protected forest.",
+  },
+  {
+    id: "n10",
+    src: forestOrchidImage,
+    title: "Forest Orchid",
+    category: "Flora",
+    location: "Initao-Libertad",
+    caption: "A white orchid blooming among green leaves.",
+  },
+  {
+    id: "n11",
+    src: birdWaterImage,
+    title: "Bird Beside the Water",
+    category: "Wildlife",
+    location: "Initao-Libertad",
+    caption: "A water-edge bird photographed in the destination.",
+  },
+  {
+    id: "n12",
+    src: paleFlowerImage,
+    title: "Pale Wildflower",
+    category: "Flora",
+    location: "Initao-Libertad",
+    caption: "A pale bloom growing in the protected landscape.",
+  },
+  {
     id: "g1",
     src: gal1Image,
     title: "Shoreline at First Light",
     category: "Beaches",
     location: "Initao-Libertad",
-    caption: "Local destination photography.",
+    caption: "A coastal view from the Initao-Libertad destination.",
   },
   {
     id: "g2",
@@ -106,7 +219,7 @@ export const GALLERY = [
     title: "Forested Slope",
     category: "Landscapes",
     location: "Initao-Libertad",
-    caption: "Local destination photography.",
+    caption: "A forested slope within the protected landscape.",
   },
   {
     id: "g3",
@@ -114,31 +227,32 @@ export const GALLERY = [
     title: "Ridge Above the Sea",
     category: "Landscapes",
     location: "Initao-Libertad",
-    caption: "Local destination photography.",
+    caption: "A ridge rising above the coastal landscape.",
   },
   {
     id: "g4",
     src: backgroundImage,
+    srcSet: `${background640Image} 640w, ${background1280Image} 1280w, ${background1920Image} 1920w`,
     title: "Coast from Above",
     category: "Aerial",
     location: "Initao-Libertad",
-    caption: "Local destination photography.",
+    caption: "A coastal perspective over the protected seascape.",
   },
   {
     id: "g5",
     src: extraJpegImage,
-    title: "Open Landscape",
+    title: "Protected Landscape",
     category: "Land",
     location: "Initao-Libertad",
-    caption: "Local destination photography.",
+    caption: "A view of the protected area's natural surroundings.",
   },
   {
     id: "g6",
     src: tarsierImage,
-    title: "Path Through the Community",
-    category: "Community",
+    title: "Forest Wildlife",
+    category: "Wildlife",
     location: "Initao-Libertad",
-    caption: "Local destination photography.",
+    caption: "Local wildlife photography from the protected area.",
   },
   {
     id: "g7",
@@ -146,15 +260,15 @@ export const GALLERY = [
     title: "Dusk Over the Ridge",
     category: "Landscapes",
     location: "Initao-Libertad",
-    caption: "Local destination photography.",
+    caption: "Dusk settles over the protected landscape.",
   },
   {
     id: "g8",
     src: extraJpegImage,
-    title: "Waves on the Shore",
-    category: "Beaches",
+    title: "Natural Surroundings",
+    category: "Land",
     location: "Initao-Libertad",
-    caption: "Local destination photography.",
+    caption: "A local view of the protected area's natural surroundings.",
   },
 ] as const;
 
@@ -172,9 +286,11 @@ export const TIMELINE = [
   {
     year: "2011",
     title: "Eco-Lodge and Day Spa opened",
-    text: "The provincial government opened visitor and event facilities, according to the cited source. Check locally for current availability.",
+    text: "The protected-area history records visitor and event facilities opening in this year. Check locally for current availability.",
   },
 ];
 
 export const SOURCE_URL =
   "https://en.wikipedia.org/wiki/Initao%E2%80%93Libertad_Protected_Landscape_and_Seascape";
+
+export const SOURCE_LABEL = "Background source: Wikipedia";

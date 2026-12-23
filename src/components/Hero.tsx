@@ -1,14 +1,14 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import heroBackground from "../../photos/background.webp";
+import heroBackground from "../../photos/bg.jpeg";
 import { DESTINATION } from "@/data/content";
 
 export function Hero({
   onExplore,
-  onLand,
+  onVisit,
 }: {
   onExplore: () => void;
-  onLand: () => void;
+  onVisit: () => void;
 }) {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
@@ -18,7 +18,7 @@ export function Hero({
 
   const contentY = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -140]);
   const contentFade = useTransform(scrollY, [0, 520], [1, 0]);
-  const veil = useTransform(scrollY, [0, 900], [0.5, 0.88]);
+  const veil = useTransform(scrollY, [0, 900], [0.08, 0.24]);
 
   return (
     <section
@@ -33,44 +33,28 @@ export function Hero({
           src={heroBackground}
           alt=""
           aria-hidden
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover"
         />
       </motion.div>
 
-      {/* Atmospheric veil */}
+      {/* Keep the light background visible while improving text contrast. */}
       <motion.div
         style={{ opacity: veil }}
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d2b30]/70 via-transparent to-[#0d2b30]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d2b30]/20 via-transparent to-[#0d2b30]/60"
       />
-
-      {/* Floating light orbs for atmosphere */}
-      {!reduce && (
-        <>
-          <motion.span
-            aria-hidden
-            animate={{ y: [0, -30, 0], opacity: [0.15, 0.4, 0.15] }}
-            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute left-[12%] top-[30%] h-40 w-40 rounded-full bg-[#B99764]/20 blur-3xl"
-          />
-          <motion.span
-            aria-hidden
-            animate={{ y: [0, 40, 0], opacity: [0.1, 0.3, 0.1] }}
-            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute right-[16%] top-[45%] h-56 w-56 rounded-full bg-[#E8DCC7]/15 blur-3xl"
-          />
-        </>
-      )}
 
       {/* Content */}
       <motion.div
         style={{ y: contentY, opacity: contentFade }}
-        className="relative z-10 mx-auto flex h-full max-w-6xl flex-col items-center justify-center px-6 text-center lg:px-10"
+        className="relative z-10 mx-auto flex h-full max-w-5xl flex-col items-center justify-center px-5 text-center sm:px-8 lg:px-10"
       >
         <motion.p
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-5 text-[11px] font-medium uppercase tracking-[0.45em] text-[#B99764]"
+          className="mb-4 text-[10px] font-semibold uppercase tracking-[0.48em] text-[#F2B84B] sm:text-[11px]"
         >
           A Coastal Mountain Destination
         </motion.p>
@@ -79,7 +63,7 @@ export function Hero({
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.3, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="hero-title whitespace-nowrap text-center leading-[0.9] text-white drop-shadow-2xl"
+          className="hero-title max-w-full text-balance text-center font-normal text-white"
         >
           {DESTINATION.name}
         </motion.h1>
@@ -88,7 +72,7 @@ export function Hero({
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 font-serif text-2xl italic text-[#E8DCC7] sm:text-3xl"
+          className="mt-5 font-serif text-2xl italic text-white drop-shadow-lg sm:text-[2rem]"
         >
           {DESTINATION.tagline}
         </motion.p>
@@ -97,7 +81,7 @@ export function Hero({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base"
+          className="mt-4 max-w-2xl text-sm leading-relaxed text-white/90 drop-shadow-md sm:text-base"
         >
           {DESTINATION.intro}
         </motion.p>
@@ -106,20 +90,20 @@ export function Hero({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4"
         >
           <button
             onClick={onExplore}
-            className="group relative overflow-hidden rounded-full bg-[#B99764] px-8 py-3.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#0d2b30] shadow-lg shadow-[#B99764]/30 transition-transform duration-300 hover:-translate-y-0.5"
+            className="group relative w-full max-w-[17rem] overflow-hidden rounded-full bg-[#D79A4D] px-9 py-3.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#123D43] shadow-lg shadow-[#123D43]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E4AD63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B84B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#123D43] active:translate-y-0 sm:w-auto sm:max-w-none sm:px-10"
           >
             <span className="relative z-10">Explore the Place</span>
             <span className="absolute inset-0 -translate-x-full bg-[#E8DCC7] transition-transform duration-500 group-hover:translate-x-0" />
           </button>
           <button
-            onClick={onLand}
-            className="rounded-full border border-white/40 px-8 py-3.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10"
+            onClick={onVisit}
+            className="w-full max-w-[17rem] rounded-full border border-white/55 bg-[#285B50]/25 px-9 py-3.5 text-[12px] font-bold uppercase tracking-[0.16em] text-white shadow-lg shadow-[#123D43]/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#123D43] active:translate-y-0 sm:w-auto sm:max-w-none sm:px-10"
           >
-            Discover the Land
+            Plan a Visit
           </button>
         </motion.div>
       </motion.div>

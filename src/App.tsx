@@ -81,7 +81,10 @@ export default function App() {
       <Navbar active={active} onNavigate={scrollTo} />
 
       <main id="main-content">
-        <Hero onExplore={() => scrollTo("explore")} onLand={() => scrollTo("land")} />
+        <Hero
+          onExplore={() => scrollTo("explore")}
+          onVisit={() => scrollTo("location")}
+        />
         <Welcome />
         <Highlights />
         <FeaturedGallery onOpen={openViewer} />

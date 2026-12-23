@@ -4,16 +4,17 @@ import { motion, useReducedMotion } from "framer-motion";
 export function CursorGlow() {
   const reduce = useReducedMotion();
   const [pos, setPos] = useState({ x: -200, y: -200 });
-  const [enabled, setEnabled] = useState(false);
+  const enabled =
+    !reduce &&
+    typeof window !== "undefined" &&
+    !window.matchMedia("(pointer: coarse)").matches;
 
   useEffect(() => {
-    if (reduce) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    setEnabled(true);
+    if (!enabled) return;
     const onMove = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
     window.addEventListener("mousemove", onMove);
     return () => window.removeEventListener("mousemove", onMove);
-  }, [reduce]);
+  }, [enabled]);
 
   if (!enabled) return null;
 

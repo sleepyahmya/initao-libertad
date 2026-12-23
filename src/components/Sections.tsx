@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   AnimatePresence,
@@ -14,6 +14,7 @@ import {
   HIGHLIGHTS,
   TIMELINE,
 } from "@/data/content";
+import { useDialogFocus } from "@/utils/dialog";
 import welcomeImage from "../../photos/extra.jpg";
 import gal1Image from "../../photos/gal1.jpg";
 import gal2Image from "../../photos/gal2.jpg";
@@ -118,27 +119,15 @@ export function Highlights() {
   const [selectedHighlight, setSelectedHighlight] =
     useState<(typeof HIGHLIGHTS)[number] | null>(null);
   const dialogCloseRef = useRef<HTMLButtonElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLElement>(null);
 
-  const closeHighlight = () => setSelectedHighlight(null);
-
-  useEffect(() => {
-    if (!selectedHighlight) return;
-
-    previousFocusRef.current = document.activeElement as HTMLElement;
-    dialogCloseRef.current?.focus();
-    const previousOverflow = document.body.style.overflow;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeHighlight();
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", closeOnEscape);
-      previousFocusRef.current?.focus();
-    };
-  }, [selectedHighlight]);
+  const closeHighlight = useCallback(() => setSelectedHighlight(null), []);
+  useDialogFocus({
+    open: Boolean(selectedHighlight),
+    containerRef: dialogRef,
+    initialFocusRef: dialogCloseRef,
+    onClose: closeHighlight,
+  });
 
   return (
     <section id="explore" className="relative overflow-hidden bg-[#123D43] py-24 lg:py-32">
@@ -184,6 +173,8 @@ export function Highlights() {
                 >
                   <img
                     src={h.image}
+                    srcSet={"srcSet" in h ? h.srcSet : undefined}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     alt={h.label}
                     loading="lazy"
                     className="h-[320px] w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110"
@@ -224,6 +215,7 @@ export function Highlights() {
               }}
             >
               <motion.article
+                ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="highlight-dialog-title"
@@ -277,16 +269,19 @@ export function Highlights() {
 
 /* ---------------- FEATURED GALLERY ---------------- */
 export function FeaturedGallery({ onOpen }: { onOpen: (index: number) => void }) {
-  const items = GALLERY.slice(0, 6);
+  const items = GALLERY.slice(0, 8);
   return (
     <section id="gallery" className="relative overflow-hidden bg-[#F8F6F0] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionLabel>Featured Gallery</SectionLabel>
+            <SectionLabel>Nature Gallery</SectionLabel>
             <h2 className="max-w-xl font-serif text-4xl leading-tight text-[#123D43] sm:text-5xl">
-              Photographs from the shore and the ridge.
+              Wildlife, flowers, and the coast.
             </h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#285B50]/80">
+              A closer look at the creatures and blooms that share this protected landscape.
+            </p>
           </div>
           <button
             onClick={() => onOpen(0)}
@@ -300,7 +295,7 @@ export function FeaturedGallery({ onOpen }: { onOpen: (index: number) => void })
           </button>
         </Reveal>
 
-        <div className="mt-14 grid auto-rows-[180px] grid-cols-2 gap-4 lg:grid-cols-4 lg:auto-rows-[220px]">
+        <div className="mt-14 grid auto-rows-[180px] grid-cols-2 gap-4 lg:grid-cols-4 lg:auto-rows-[240px]">
           {items.map((m, i) => {
             const cls =
               i === 0 ? "col-span-2 row-span-2" : i === 3 ? "col-span-2" : "";
@@ -312,12 +307,14 @@ export function FeaturedGallery({ onOpen }: { onOpen: (index: number) => void })
                 >
                   <img
                     src={m.src}
+                    srcSet={"srcSet" in m ? m.srcSet : undefined}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                     alt={m.title}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-[#0d2b30]/0 transition-colors duration-500 group-hover:bg-[#0d2b30]/45" />
-                  <div className="absolute inset-x-0 bottom-0 translate-y-3 p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="absolute inset-x-0 bottom-0 p-4 opacity-100 transition-all duration-500 lg:translate-y-3 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                     <p className="font-serif text-lg text-white">{m.title}</p>
                     <p className="text-[11px] uppercase tracking-[0.2em] text-[#B99764]">
                       {m.category}
@@ -410,7 +407,7 @@ export function LandShowcase() {
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-colors hover:bg-white/10 lg:p-8">
                 <h3 className="font-serif text-2xl text-white">Lasang Secret Adventure Park</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#E8DCC7]/80">
-                  The cited source describes a treetop boardwalk, hanging
+                  The protected-area history describes a treetop boardwalk, hanging
                   bridges, a zipline, cave trails, and picnic facilities.
                   Check locally for current services and opening information.
                 </p>
@@ -531,7 +528,7 @@ export function LocationSection() {
                 <h3 className="font-serif text-xl text-[#123D43]">Getting here</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#285B50]">
                   The park is about 27 km southwest of Laguindingan Airport and
-                  59 km west of Cagayan de Oro, according to the cited source.
+                  59 km west of Cagayan de Oro. Confirm the route before travel.
                 </p>
               </div>
             </Reveal>
@@ -569,6 +566,12 @@ export function LocationSection() {
                   <Mail size={15} />
                   Email
                 </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#B99764] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#123D43] transition-colors hover:bg-[#D79A4D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B99764]"
+                >
+                  Request visit details
+                </a>
               </div>
             </div>
           </div>
@@ -585,9 +588,10 @@ export function Contact() {
   >("idle");
   const [submissionMessage, setSubmissionMessage] = useState("");
   const reduce = useReducedMotion();
-  const testRecipient = import.meta.env.DEV
-    ? import.meta.env.VITE_FORMSUBMIT_RECIPIENT
-    : undefined;
+  const testRecipient =
+    import.meta.env.DEV && import.meta.env.VITE_FORMSUBMIT_RECIPIENT;
+  const formRecipient =
+    testRecipient || DESTINATION.contact.visitEmail;
 
   return (
     <section id="contact" className="relative overflow-hidden bg-[#123D43] py-24 lg:py-32">
@@ -596,10 +600,10 @@ export function Contact() {
         <Reveal className="lg:col-span-5">
           <SectionLabel>Contact</SectionLabel>
           <h2 className="font-serif text-4xl leading-tight text-white sm:text-5xl">
-            Ask us about the place.
+            Plan your visit.
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-[#E8DCC7]/80">
-            Reach out for more information about the destination.
+            Ask about opening arrangements, trail access, or your upcoming trip.
           </p>
 
           <div className="mt-8 space-y-4">
@@ -639,11 +643,11 @@ export function Contact() {
 
         <Reveal delay={0.12} className="lg:col-span-7">
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm lg:p-10">
-            <h3 className="font-serif text-2xl text-white">Send an inquiry</h3>
+            <h3 className="font-serif text-2xl text-white">Send a visit inquiry</h3>
             <p className="mt-2 text-xs text-[#E8DCC7]/70">
               {testRecipient
                 ? "Local test mode: messages go to a test inbox through FormSubmit. Do not include sensitive information."
-                : "Online form submissions are not enabled yet. Please use the email link to contact us."}
+                : "Visit inquiries are sent to the protected-area team. Please do not include sensitive information."}
             </p>
 
             <form
@@ -651,12 +655,6 @@ export function Contact() {
               onSubmit={async (e) => {
                 e.preventDefault();
                 if (submissionStatus === "sending") return;
-                if (!testRecipient) {
-                  setSubmissionStatus("error");
-                  setSubmissionMessage("The inquiry form is not configured for this build.");
-                  return;
-                }
-
                 const form = e.currentTarget;
                 const data = new FormData(form);
                 const name = String(data.get("name") ?? "").trim();
@@ -667,7 +665,7 @@ export function Contact() {
                 setSubmissionMessage("");
                 try {
                   const response = await fetch(
-                    `https://formsubmit.co/ajax/${encodeURIComponent(testRecipient)}`,
+                    `https://formsubmit.co/ajax/${encodeURIComponent(formRecipient)}`,
                     {
                       method: "POST",
                       headers: {
@@ -678,7 +676,12 @@ export function Contact() {
                         name,
                         email,
                         message,
-                        _subject: "Initao-Libertad website form test",
+                        visitDate: String(data.get("visitDate") ?? "").trim(),
+                        visitors: String(data.get("visitors") ?? "").trim(),
+                        inquiryType: "Visit inquiry",
+                        _subject: testRecipient
+                          ? "Initao-Libertad website form test"
+                          : "Initao-Libertad visit inquiry",
                       }),
                     }
                   );
@@ -713,7 +716,9 @@ export function Contact() {
                   form.reset();
                   setSubmissionStatus("success");
                   setSubmissionMessage(
-                    "The request was accepted. If this is the first submission, check the test inbox for FormSubmit's activation email and confirm it before expecting message delivery."
+                    testRecipient
+                      ? "The test request was accepted. Confirm FormSubmit's activation email in the test inbox before expecting delivery."
+                      : "Your visit inquiry was accepted. The protected-area team will respond using the email address you provided."
                   );
                 } catch (error) {
                   console.error("Inquiry form submission failed:", error);
@@ -745,6 +750,23 @@ export function Contact() {
                   className="w-full rounded-lg border border-white/15 bg-[#0d2b30]/40 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-[#B99764] focus:outline-none"
                 />
               </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <input
+                  name="visitDate"
+                  type="date"
+                  aria-label="Preferred visit date"
+                  className="w-full rounded-lg border border-white/15 bg-[#0d2b30]/40 px-4 py-3 text-sm text-white focus:border-[#B99764] focus:outline-none"
+                />
+                <input
+                  name="visitors"
+                  type="number"
+                  min="1"
+                  inputMode="numeric"
+                  placeholder="Number of visitors"
+                  aria-label="Number of visitors"
+                  className="w-full rounded-lg border border-white/15 bg-[#0d2b30]/40 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-[#B99764] focus:outline-none"
+                />
+              </div>
               <textarea
                 name="message"
                 required
@@ -755,10 +777,10 @@ export function Contact() {
               />
               <button
                 type="submit"
-                disabled={!testRecipient || submissionStatus === "sending"}
+                disabled={submissionStatus === "sending"}
                 className="group inline-flex items-center gap-2 rounded-full bg-[#B99764] px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0d2b30] transition-transform duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {submissionStatus === "sending" ? "Sending..." : "Send inquiry"}
+                {submissionStatus === "sending" ? "Sending..." : "Send visit inquiry"}
                 <ArrowRight
                   size={15}
                   className="transition-transform duration-300 group-hover:translate-x-1"
@@ -844,34 +866,37 @@ export function GalleryViewer({
   onIndexChange: (i: number) => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const current = GALLERY[index] ?? GALLERY[0];
 
-  const next = () => onIndexChange((index + 1) % GALLERY.length);
-  const prev = () => onIndexChange((index - 1 + GALLERY.length) % GALLERY.length);
+  const next = useCallback(
+    () => onIndexChange((index + 1) % GALLERY.length),
+    [index, onIndexChange]
+  );
+  const prev = useCallback(
+    () => onIndexChange((index - 1 + GALLERY.length) % GALLERY.length),
+    [index, onIndexChange]
+  );
+
+  useDialogFocus({
+    open: true,
+    containerRef: dialogRef,
+    initialFocusRef: closeRef,
+    onClose,
+  });
 
   useEffect(() => {
-    previousFocusRef.current = document.activeElement as HTMLElement;
-    closeRef.current?.focus();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
       if (event.key === "ArrowRight") next();
       if (event.key === "ArrowLeft") prev();
     };
     window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-      previousFocusRef.current?.focus();
-    };
-  }, [onClose, onIndexChange]);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [next, prev]);
 
   return (
     <motion.div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Photo gallery"

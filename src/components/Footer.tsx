@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
-import { DESTINATION, SOURCE_URL } from "@/data/content";
+import { DESTINATION, SOURCE_LABEL, SOURCE_URL } from "@/data/content";
 import type { SectionId } from "@/App";
 
 const LINKS: { id: SectionId; label: string }[] = [
@@ -123,7 +123,7 @@ export function Footer({ onNavigate }: { onNavigate: (id: SectionId) => void }) 
               rel="noreferrer"
               className="text-[#E8DCC7]/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white"
             >
-              Background information: Wikipedia
+              {SOURCE_LABEL}
             </a>
             <motion.button
               onClick={() => onNavigate("home")}
